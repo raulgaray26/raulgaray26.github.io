@@ -508,6 +508,74 @@
             font-weight: 600;
         }
 
+        /* =====================================================================
+           AWS BADGES — Insignias AWS Academy (apartado al inicio de "Sobre mí")
+           Para agregar una insignia nueva: duplica un bloque .aws-badge,
+           cambia la imagen en /badges/ y el texto de nombre/estado.
+           ===================================================================== */
+        .aws-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+        .aws-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 10px 16px 10px 10px;
+            transition: var(--transition);
+        }
+        .aws-badge:hover {
+            border-color: rgba(255, 153, 0, 0.45);
+            background: rgba(255, 153, 0, 0.05);
+            transform: translateY(-2px);
+        }
+        .aws-badge-img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .aws-badge-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .aws-badge-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+        }
+        .aws-badge-name {
+            font-family: var(--font-display);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .aws-badge-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            font-weight: 500;
+            color: #ff9f0a;
+            letter-spacing: 0.04em;
+        }
+        .aws-badge-status::before {
+            content: '';
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: #ff9f0a;
+            display: inline-block;
+        }
+
         /* Tarjetas de info (derecha) */
         .about-cards {
             display: flex;
@@ -652,22 +720,132 @@
         }
 
         .projects-header {
-            margin-bottom: 64px;
+            margin-bottom: 40px;
+        }
+
+        /* =====================================================================
+           PROJECTS FILTERS — Búsqueda + chips por materia
+           ===================================================================== */
+        .projects-filters {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .filter-search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 16px;
+            max-width: 420px;
+            transition: var(--transition);
+        }
+        .filter-search:focus-within {
+            border-color: rgba(10, 132, 255, 0.45);
+            background: rgba(10, 132, 255, 0.04);
+        }
+        .filter-search svg { flex-shrink: 0; color: var(--text-muted); }
+        .filter-search input {
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            width: 100%;
+        }
+        .filter-search input::placeholder { color: var(--text-muted); }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+        .filter-chip {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 7px 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .filter-chip:hover {
+            border-color: rgba(255,255,255,0.22);
+            color: var(--text-primary);
+        }
+        .filter-chip.active {
+            background: var(--accent-soft);
+            border-color: rgba(10, 132, 255, 0.45);
+            color: var(--accent);
         }
 
         /* Grupo por materia */
         .subject-group {
-            margin-bottom: 64px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: rgba(255,255,255,0.012);
+            overflow: hidden;
+            transition: border-color var(--transition);
         }
+        .subject-group.hidden-filter { display: none; }
 
         .subject-header {
             display: flex;
             align-items: center;
             gap: 14px;
-            margin-bottom: 24px;
-            padding-bottom: 18px;
-            border-bottom: 1px solid var(--border);
+            padding: 20px 24px;
             flex-wrap: wrap;
+            cursor: pointer;
+            user-select: none;
+            transition: background var(--transition);
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font: inherit;
+        }
+        .subject-header:hover { background: rgba(255,255,255,0.02); }
+
+        .subject-chevron {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px; height: 22px;
+            color: var(--text-muted);
+            transition: transform var(--transition), color var(--transition);
+            flex-shrink: 0;
+        }
+        .subject-group.open .subject-chevron {
+            transform: rotate(90deg);
+            color: var(--accent);
+        }
+
+        .subject-count {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            background: var(--surface-raised);
+            border-radius: 10px;
+            padding: 2px 9px;
+        }
+
+        .subject-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .subject-content-inner {
+            padding: 4px 24px 26px;
         }
 
         .period-badge {
@@ -728,6 +906,7 @@
             transform: translateY(-3px);
             box-shadow: 0 14px 36px rgba(0,0,0,0.28);
         }
+        .project-card.hidden-filter { display: none; }
 
         .project-card-top {
             display: flex;
@@ -1265,7 +1444,7 @@
     <!-- =======================================================================
          ABOUT SECTION — Sobre mí
          ======================================================================= -->
-    <section id="about">
+<section id="about">
         <div class="about-grid">
 
             <!-- Texto "Sobre mí" -->
@@ -1284,6 +1463,36 @@
                     estructuradas para problemas complejos. Pienso más allá del código
                     inmediato: en los sistemas escalables, limpios y mantenibles que perduran.
                 </p>
+                
+                <div class="aws-cert-block">
+                    <h2 class="section-title">Certificaciones</h2>
+                    
+                    <div class="aws-badges" aria-label="Insignias AWS Academy">
+                        <a class="aws-badge" href="https://www.credly.com/earner/earned/badge/f9d4834e-c42f-48b1-af8e-754d2b4877dd"
+                            target="_blank" rel="noopener noreferrer">
+                            <img class="aws-badge-img"
+                                src="badges/aws-data-engineering.png"
+                                alt="AWS Academy Graduate - Data Engineering" loading="lazy">
+                            <div class="aws-badge-info">
+                                <span class="aws-badge-eyebrow">AWS Academy</span>
+                                <span class="aws-badge-name">Data Engineering</span>
+                                <span class="aws-badge-status">Trained</span>
+                            </div>
+                        </a>
+                        
+                        <a class="aws-badge" href="https://www.credly.com/earner/earned/badge/78f554cb-27ec-488d-932a-640285078d29"
+                            target="_blank" rel="noopener noreferrer">
+                            <img class="aws-badge-img"
+                                src="badges/aws-cloud-architecting.png"
+                                alt="AWS Academy Graduate - Cloud Architecting" loading="lazy">
+                            <div class="aws-badge-info">
+                                <span class="aws-badge-eyebrow">AWS Academy</span>
+                                <span class="aws-badge-name">Cloud Architecting</span>
+                                <span class="aws-badge-status">Trained</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
             </div>
 
             <!-- Tarjetas de información (derecha) -->
@@ -1353,7 +1562,6 @@
 
         </div>
     </section>
-
 
     <!-- =======================================================================
          TECH STACK SECTION — Herramientas principales
@@ -1460,15 +1668,21 @@
          PROJECTS SECTION — Índice académico agrupado por materia
          
          CÓMO AGREGAR UN PROYECTO REAL (cuando tengas código):
-         1. Dentro del .project-grid correspondiente, reemplaza o añade un
-            .project-card (ve la PLANTILLA comentada dentro del primer grupo).
+         1. Dentro del .project-grid correspondiente (dentro de .subject-content),
+            reemplaza o añade un .project-card (ve la PLANTILLA comentada dentro
+            del primer grupo).
          2. Cambia el nombre, descripción, tecnologías y el href del botón.
          
-         CÓMO AGREGAR UNA NUEVA MATERIA:
-         1. Duplica un bloque .subject-group completo al final.
-         2. Cambia el texto del .period-badge, .subject-name y el href del
-            .subject-gh-link por la URL de tu nueva carpeta en GitHub.
-         3. Agrega/reemplaza los .project-card dentro del .project-grid.
+         CÓMO AGREGAR UNA NUEVA MATERIA (con acordeón + filtro):
+         1. Duplica un bloque .subject-group completo al final (ve el TEMPLATE
+            comentado al final de esta sección).
+         2. Cambia el texto del .period-badge, .subject-name, .subject-count y
+            el href del .subject-gh-link por la URL de tu nueva carpeta en GitHub.
+         3. Elige un slug corto para la materia (ej: "redes") y úsalo tanto en
+            data-subject del .subject-group como en un nuevo .filter-chip
+            (data-subject + onclick="setSubjectFilter('redes', this)") dentro
+            de #filterChips.
+         4. Agrega/reemplaza los .project-card dentro del .project-grid.
          ======================================================================= -->
     <section id="projects">
         <div class="projects-inner">
@@ -1481,19 +1695,59 @@
                 </p>
             </div>
 
+            <!-- =======================================================
+                 FILTROS — búsqueda por nombre/tecnología + chips por materia
+                 Para agregar un chip de una materia nueva: duplica un
+                 .filter-chip y usa el mismo data-subject del nuevo
+                 .subject-group correspondiente.
+                 ======================================================= -->
+            <div class="projects-filters reveal">
+                <div class="filter-search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" id="projectSearch" placeholder="Buscar por nombre o tecnología..."
+                           oninput="filterProjects()" aria-label="Buscar proyectos">
+                </div>
+                <div class="filter-chips" id="filterChips">
+                    <button class="filter-chip active" data-subject="all"
+                            onclick="setSubjectFilter('all', this)">Todos</button>
+                    <button class="filter-chip" data-subject="lenguajes"
+                            onclick="setSubjectFilter('lenguajes', this)">Lenguajes de Programación</button>
+                    <button class="filter-chip" data-subject="algoritmos"
+                            onclick="setSubjectFilter('algoritmos', this)">Análisis de Algoritmos</button>
+                    <button class="filter-chip" data-subject="distribuidos"
+                            onclick="setSubjectFilter('distribuidos', this)">Sistemas Distribuidos</button>
+                </div>
+            </div>
+
             <!-- ==================================================================
                  MATERIA 1: 2026 - 1 - Lenguajes de Programación
                  CARPETA REAL EN REPO: /2026 - 1 - Lenguajes de Programación
                  ================================================================== -->
-            <div class="subject-group reveal">
-                <div class="subject-header">
+            <div class="subject-group reveal" data-subject="lenguajes">
+                <div class="subject-header" role="button" tabindex="0" aria-expanded="false"
+                     onclick="toggleSubject(this.closest('.subject-group'))"
+                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSubject(this.closest('.subject-group'));}">
+                    <span class="subject-chevron" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2.5"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </span>
                     <span class="period-badge">
                         <span style="width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;"></span>
                         2026 — 1
                     </span>
                     <h3 class="subject-name">Lenguajes de Programación</h3>
+                    <span class="subject-count">2 proyectos</span>
                     <a href="https://github.com/raulgaray26/raulgaray26.github.io/tree/main/2026%20-%201%20-%20Lenguajes%20de%20Programaci%C3%B3n"
-                       target="_blank" rel="noopener noreferrer" class="subject-gh-link">
+                       target="_blank" rel="noopener noreferrer" class="subject-gh-link"
+                       onclick="event.stopPropagation()">
                         Ver en GitHub
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none"
                              stroke="currentColor" stroke-width="2.5"
@@ -1504,6 +1758,7 @@
                     </a>
                 </div>
 
+                <div class="subject-content"><div class="subject-content-inner">
                 <div class="project-grid">
 
                     <div class="project-card">
@@ -1572,21 +1827,33 @@
                     </div>
 
                 </div>
+                </div></div><!-- /subject-content -->
             </div>
 
             <!-- ==================================================================
                  MATERIA 2: 2026 - 1 - Análisis de Algoritmos
                  CARPETA EN REPO: /2026 - 1 - Análisis de Algoritmos
                  ================================================================== -->
-            <div class="subject-group reveal">
-                <div class="subject-header">
+            <div class="subject-group reveal" data-subject="algoritmos">
+                <div class="subject-header" role="button" tabindex="0" aria-expanded="false"
+                     onclick="toggleSubject(this.closest('.subject-group'))"
+                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSubject(this.closest('.subject-group'));}">
+                    <span class="subject-chevron" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2.5"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </span>
                     <span class="period-badge">
                         <span style="width:6px;height:6px;background:var(--orange);border-radius:50%;display:inline-block;"></span>
                         2026 — 1
                     </span>
                     <h3 class="subject-name">Análisis de Algoritmos</h3>
+                    <span class="subject-count">1 proyecto</span>
                     <a href="https://github.com/raulgaray26/raulgaray26.github.io/tree/main/2026%20-%201%20-%20An%C3%A1lisis%20de%20Algoritmos"
-                       target="_blank" rel="noopener noreferrer" class="subject-gh-link">
+                       target="_blank" rel="noopener noreferrer" class="subject-gh-link"
+                       onclick="event.stopPropagation()">
                         Ver en GitHub
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none"
                              stroke="currentColor" stroke-width="2.5"
@@ -1597,18 +1864,49 @@
                     </a>
                 </div>
 
+                <div class="subject-content"><div class="subject-content-inner">
                 <div class="project-grid">
-                    <div class="project-card placeholder">
-                        <div class="placeholder-plus">+</div>
-                        <div class="placeholder-filename">// proyecto_01.py</div>
-                        <div class="placeholder-note">— próximamente —</div>
+
+                    <!-- Proyecto: Aplicación de Rutas de Evacuación en Caso de Sismos -->
+                    <div class="project-card">
+                        <div class="project-card-top">
+                            <div class="project-file-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                     stroke="#30d158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                            </div>
+                            <div class="project-name">Rutas de Evacuación — Sismos</div>
+                        </div>
+                        <p class="project-desc">
+                            Aplicación de rutas de evacuación en caso de sismo para el centro comercial La Rotonda, mediante algoritmos de grafos. Considera las puertas de entrada/salida y los pasillos entre locales, calculando tanto la ruta óptima de evacuación desde cualquier punto como rutas alternativas si la principal se encuentra bloqueada.
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">CSS</span>
+                            <span class="project-tag">HTML</span>
+                        </div>
+                        <div class="project-footer">
+                            <a href="https://github.com/ueesaalg/aalg_act2_2p_ord1_26_grupo1"
+                               target="_blank" rel="noopener noreferrer"
+                               class="project-link">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                                </svg>
+                                Ver Repositorio
+                            </a>
+                        </div>
                     </div>
+
                     <div class="project-card placeholder">
                         <div class="placeholder-plus">+</div>
-                        <div class="placeholder-filename">// Time Complexity/</div>
+                        <div class="placeholder-filename">// proyecto_02.py</div>
                         <div class="placeholder-note">— próximamente —</div>
                     </div>
                 </div>
+                </div></div><!-- /subject-content -->
             </div><!-- /subject-group Análisis de Algoritmos -->
 
 
@@ -1616,15 +1914,26 @@
                  MATERIA 3: 2026 - 1 - Sistemas Distribuidos
                  CARPETA EN REPO: /2026 - 1 - Sistemas Distribuidos
                  ================================================================== -->
-            <div class="subject-group reveal">
-                <div class="subject-header">
+            <div class="subject-group reveal" data-subject="distribuidos">
+                <div class="subject-header" role="button" tabindex="0" aria-expanded="false"
+                     onclick="toggleSubject(this.closest('.subject-group'))"
+                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSubject(this.closest('.subject-group'));}">
+                    <span class="subject-chevron" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2.5"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </span>
                     <span class="period-badge">
                         <span style="width:6px;height:6px;background:var(--purple);border-radius:50%;display:inline-block;"></span>
                         2026 — 1
                     </span>
                     <h3 class="subject-name">Sistemas Distribuidos</h3>
+                    <span class="subject-count">1 proyecto</span>
                     <a href="https://github.com/raulgaray26/raulgaray26.github.io/tree/main/2026%20-%201%20-%20Sistemas%20Distribuidos"
-                       target="_blank" rel="noopener noreferrer" class="subject-gh-link">
+                       target="_blank" rel="noopener noreferrer" class="subject-gh-link"
+                       onclick="event.stopPropagation()">
                         Ver en GitHub
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none"
                              stroke="currentColor" stroke-width="2.5"
@@ -1635,6 +1944,7 @@
                     </a>
                 </div>
 
+                <div class="subject-content"><div class="subject-content-inner">
                 <div class="project-grid">
 
                     <div class="project-card">
@@ -1679,27 +1989,45 @@
                     </div>
 
                 </div>
+                </div></div><!-- /subject-content -->
             </div>
 
 
             <!-- ==================================================================
                  NUEVA MATERIA (TEMPLATE — duplica este bloque para agregar materias):
-                 
-                 <div class="subject-group reveal">
-                     <div class="subject-header">
+
+                 <div class="subject-group reveal" data-subject="[[slug-materia]]">
+                     <div class="subject-header" role="button" tabindex="0" aria-expanded="false"
+                          onclick="toggleSubject(this.closest('.subject-group'))"
+                          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSubject(this.closest('.subject-group'));}">
+                         <span class="subject-chevron" aria-hidden="true">
+                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                  stroke="currentColor" stroke-width="2.5"
+                                  stroke-linecap="round" stroke-linejoin="round">
+                                 <polyline points="9 18 15 12 9 6"/>
+                             </svg>
+                         </span>
                          <span class="period-badge">
                              <span style="width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;"></span>
                              [[AÑO]] — [[PERIODO]]
                          </span>
                          <h3 class="subject-name">[[Nombre de la Materia]]</h3>
-                         <a href="[[URL_CARPETA_GITHUB]]" target="_blank" rel="noopener noreferrer" class="subject-gh-link">
+                         <span class="subject-count">[[N]] proyecto(s)</span>
+                         <a href="[[URL_CARPETA_GITHUB]]" target="_blank" rel="noopener noreferrer"
+                            class="subject-gh-link" onclick="event.stopPropagation()">
                              Ver en GitHub ↗
                          </a>
                      </div>
+                     <div class="subject-content"><div class="subject-content-inner">
                      <div class="project-grid">
                          [[ tarjetas de proyecto o placeholders ]]
                      </div>
+                     </div></div>
                  </div>
+
+                 No olvides agregar el chip correspondiente en #filterChips:
+                 <button class="filter-chip" data-subject="[[slug-materia]]"
+                         onclick="setSubjectFilter('[[slug-materia]]', this)">[[Nombre de la Materia]]</button>
                  ================================================================== -->
 
         </div>
@@ -2029,6 +2357,87 @@
         document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => {
             revealObserver.observe(el);
         });
+
+
+        // =====================================================================
+        // 2b. ACORDEÓN DE PROYECTOS — abrir/cerrar cada materia
+        //     Y FILTROS — búsqueda por nombre/tecnología + chips por materia
+        // =====================================================================
+        function toggleSubject(group) {
+            if (!group) return;
+            const content = group.querySelector('.subject-content');
+            const header  = group.querySelector('.subject-header');
+            const isOpen  = group.classList.toggle('open');
+
+            header.setAttribute('aria-expanded', isOpen);
+            content.style.maxHeight = isOpen ? content.scrollHeight + 'px' : null;
+        }
+
+        let currentSubjectFilter = 'all';
+
+        function setSubjectFilter(subject, chipEl) {
+            currentSubjectFilter = subject;
+
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.toggle('active', chip === chipEl);
+            });
+
+            document.querySelectorAll('.subject-group').forEach(group => {
+                const matches = subject === 'all' || group.dataset.subject === subject;
+                group.classList.toggle('hidden-filter', !matches);
+
+                // Al filtrar por una materia específica, la abrimos automáticamente
+                if (matches && subject !== 'all' && !group.classList.contains('open')) {
+                    toggleSubject(group);
+                }
+            });
+
+            filterProjects();
+        }
+
+        function filterProjects() {
+            const term = document.getElementById('projectSearch').value.trim().toLowerCase();
+
+            document.querySelectorAll('.subject-group').forEach(group => {
+                if (group.classList.contains('hidden-filter')) return;
+
+                let visibleCount = 0;
+                const cards = group.querySelectorAll('.project-card');
+
+                cards.forEach(card => {
+                    const isPlaceholder = card.classList.contains('placeholder');
+                    if (!term) {
+                        card.classList.remove('hidden-filter');
+                        if (!isPlaceholder) visibleCount++;
+                        return;
+                    }
+                    if (isPlaceholder) {
+                        // Los placeholders no son proyectos reales: se ocultan durante la búsqueda
+                        card.classList.add('hidden-filter');
+                        return;
+                    }
+                    const haystack = card.textContent.toLowerCase();
+                    const matches = haystack.includes(term);
+                    card.classList.toggle('hidden-filter', !matches);
+                    if (matches) visibleCount++;
+                });
+
+                // Si hay búsqueda activa y no quedan proyectos visibles, oculta la materia entera
+                const noResults = term && visibleCount === 0;
+                group.style.display = noResults ? 'none' : '';
+
+                // Con búsqueda activa, expandimos automáticamente las materias con resultados
+                if (term && !noResults && !group.classList.contains('open')) {
+                    toggleSubject(group);
+                }
+
+                // Recalcula la altura del acordeón por si cambió el contenido visible
+                if (group.classList.contains('open')) {
+                    const content = group.querySelector('.subject-content');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                }
+            });
+        }
 
 
         // =====================================================================

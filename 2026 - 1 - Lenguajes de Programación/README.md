@@ -18,5 +18,10 @@ En este espacio se documentan y listan todos los proyectos académicos desarroll
 * **Estado:** Finalizado
 * **Repositorio Oficial:** [Link](https://github.com/raulgaray26/StadiumHub)
 
+### 3. [Vroom-Boom 03 - Finalizado]
+* **Descripción:** Videojuego 2D desarrollado en Unity de carros de un solo jugador enfocado en la acción y supervivencia. El objetivo central del juego es conducir un vehículo por una autopista caótica, esquivando obstáculos y recolectando recursos para sobrevivir la mayor cantidad de tiempo o distancia posible.
+* **Estado:** Finalizado
+* **Repositorio Oficial:** [Link](https://github.com/raulgaray26/Vroom-Boom)
+
 ---
 [Volver al Portafolio Principal](https://github.com/raulgaray26/raulgaray26.github.io)

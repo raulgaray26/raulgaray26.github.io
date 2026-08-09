@@ -6,12 +6,12 @@ En este espacio se documentan y listan todos los proyectos académicos desarroll
 
 ## Proyectos del Curso
 
-*Actualmente en desarrollo. Los proyectos se irán enlazando conforme se completen durante el semestre.*
+*Curso Terminado.*
 
-### 1. [Nombre del Proyecto 01 - Próximamente]
-* **Descripción:** Breve resumen de lo que hará el proyecto.
-* **Estado:** En desarrollo
-* **Repositorio Oficial:** `[Enlace al repositorio externo se colocará aquí]`
+### 1. [Aplicación de Rutas de Evacuación en Caso de Sismos 01 - Finalizado]
+* **Descripción:** Implementación de algoritmos de grafos para una aplicación de rutas de evacuación en caso de sismo, aplicada al centro comercial La Rotonda..
+* **Estado:** Finalizado
+* **Repositorio Oficial:** [Link](https://github.com/ueesaalg/aalg_act2_2p_ord1_26_grupo1)
 
 ---
 [Volver al Portafolio Principal](https://github.com/raulgaray26/raulgaray26.github.io)

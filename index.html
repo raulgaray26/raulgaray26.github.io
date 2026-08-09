@@ -509,71 +509,19 @@
         }
 
         /* =====================================================================
-           AWS BADGES — Insignias AWS Academy (apartado al inicio de "Sobre mí")
-           Para agregar una insignia nueva: duplica un bloque .aws-badge,
-           cambia la imagen en /badges/ y el texto de nombre/estado.
+           CERTIFICACIONES (Estilos para la nueva grilla)
            ===================================================================== */
-        .aws-badges {
+        .cert-grid {
             display: flex;
+            justify-content: center;
+            gap: 24px;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 26px;
         }
-        .aws-badge {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 10px 16px 10px 10px;
-            transition: var(--transition);
-        }
-        .aws-badge:hover {
-            border-color: rgba(255, 153, 0, 0.45);
-            background: rgba(255, 153, 0, 0.05);
-            transform: translateY(-2px);
-        }
-        .aws-badge-img {
-            width: 44px;
-            height: 44px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-        .aws-badge-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-        .aws-badge-eyebrow {
-            font-family: var(--font-mono);
-            font-size: 0.62rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.09em;
-        }
-        .aws-badge-name {
-            font-family: var(--font-display);
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-        .aws-badge-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            font-family: var(--font-mono);
-            font-size: 0.64rem;
-            font-weight: 500;
-            color: #ff9f0a;
-            letter-spacing: 0.04em;
-        }
-        .aws-badge-status::before {
-            content: '';
-            width: 5px; height: 5px;
-            border-radius: 50%;
-            background: #ff9f0a;
-            display: inline-block;
+        .cert-grid > .tech-card {
+            width: 100%;
+            max-width: 320px;
+            text-decoration: none;
+            display: block;
         }
 
         /* Tarjetas de info (derecha) */
@@ -1349,6 +1297,7 @@
             <!-- Links de navegación (desktop) -->
             <ul class="nav-links" role="navigation" aria-label="Navegación principal">
                 <li><a href="#about">Sobre mí</a></li>
+                <li><a href="#certifications">Certificaciones</a></li>
                 <li><a href="#stack">Stack</a></li>
                 <li><a href="#projects">Proyectos</a></li>
                 <li><a href="#structure">Estructura</a></li>
@@ -1377,6 +1326,7 @@
     <!-- Menú móvil overlay -->
     <ul class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Menú móvil">
         <li><a href="#about"     onclick="toggleMobileMenu()">Sobre mí</a></li>
+        <li><a href="#certifications" onclick="toggleMobileMenu()">Certificaciones</a></li>
         <li><a href="#stack"     onclick="toggleMobileMenu()">Stack</a></li>
         <li><a href="#projects"  onclick="toggleMobileMenu()">Proyectos</a></li>
         <li><a href="#structure" onclick="toggleMobileMenu()">Estructura</a></li>
@@ -1444,7 +1394,7 @@
     <!-- =======================================================================
          ABOUT SECTION — Sobre mí
          ======================================================================= -->
-<section id="about">
+    <section id="about">
         <div class="about-grid">
 
             <!-- Texto "Sobre mí" -->
@@ -1463,36 +1413,6 @@
                     estructuradas para problemas complejos. Pienso más allá del código
                     inmediato: en los sistemas escalables, limpios y mantenibles que perduran.
                 </p>
-                
-                <div class="aws-cert-block">
-                    <h2 class="section-title">Certificaciones</h2>
-                    
-                    <div class="aws-badges" aria-label="Insignias AWS Academy">
-                        <a class="aws-badge" href="https://www.credly.com/earner/earned/badge/f9d4834e-c42f-48b1-af8e-754d2b4877dd"
-                            target="_blank" rel="noopener noreferrer">
-                            <img class="aws-badge-img"
-                                src="badges/aws-data-engineering.png"
-                                alt="AWS Academy Graduate - Data Engineering" loading="lazy">
-                            <div class="aws-badge-info">
-                                <span class="aws-badge-eyebrow">AWS Academy</span>
-                                <span class="aws-badge-name">Data Engineering</span>
-                                <span class="aws-badge-status">Trained</span>
-                            </div>
-                        </a>
-                        
-                        <a class="aws-badge" href="https://www.credly.com/earner/earned/badge/78f554cb-27ec-488d-932a-640285078d29"
-                            target="_blank" rel="noopener noreferrer">
-                            <img class="aws-badge-img"
-                                src="badges/aws-cloud-architecting.png"
-                                alt="AWS Academy Graduate - Cloud Architecting" loading="lazy">
-                            <div class="aws-badge-info">
-                                <span class="aws-badge-eyebrow">AWS Academy</span>
-                                <span class="aws-badge-name">Cloud Architecting</span>
-                                <span class="aws-badge-status">Trained</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
             </div>
 
             <!-- Tarjetas de información (derecha) -->
@@ -1564,9 +1484,66 @@
     </section>
 
     <!-- =======================================================================
+         CERTIFICATIONS SECTION
+         ======================================================================= -->
+    <section id="certifications" style="padding: 90px 24px; border-top: 1px solid var(--border-subtle);">
+        <div class="stack-inner">
+            <div class="stack-header reveal">
+                <span class="section-tag">// logros</span>
+                <h2 class="section-title">Certificaciones</h2>
+                <p class="section-subtitle">
+                    Validaciones oficiales de conocimientos técnicos y arquitectura en la nube.
+                </p>
+            </div>
+            
+            <div class="cert-grid reveal-stagger">
+                
+                <!-- =====================
+                     CERT CARD: DATA ENGINEERING
+                     ===================== -->
+                <a class="tech-card" href="https://www.credly.com/earner/earned/badge/f9d4834e-c42f-48b1-af8e-754d2b4877dd"
+                   target="_blank" rel="noopener noreferrer"
+                   style="--card-glow: rgba(255,153,0,0.10);
+                          --card-border: rgba(255,153,0,0.50);
+                          --card-badge-bg: rgba(255,153,0,0.10);
+                          --card-badge-text: #ff9f0a;
+                          --card-badge-border: rgba(255,153,0,0.35);">
+                    <div class="tech-logo" style="width: 90px; height: 90px;">
+                        <img src="badges/aws-data-engineering.png" alt="AWS Academy Graduate - Data Engineering" loading="lazy">
+                    </div>
+                    <div class="tech-name">Data Engineering</div>
+                    <p class="tech-desc">
+                        AWS Academy Graduate
+                    </p>
+                    <span class="tech-badge">Trained</span>
+                </a>
+
+                <!-- =====================
+                     CERT CARD: CLOUD ARCHITECTING
+                     ===================== -->
+                <a class="tech-card" href="https://www.credly.com/earner/earned/badge/78f554cb-27ec-488d-932a-640285078d29"
+                   target="_blank" rel="noopener noreferrer"
+                   style="--card-glow: rgba(255,153,0,0.10);
+                          --card-border: rgba(255,153,0,0.50);
+                          --card-badge-bg: rgba(255,153,0,0.10);
+                          --card-badge-text: #ff9f0a;
+                          --card-badge-border: rgba(255,153,0,0.35);">
+                    <div class="tech-logo" style="width: 90px; height: 90px;">
+                        <img src="badges/aws-cloud-architecting.png" alt="AWS Academy Graduate - Cloud Architecting" loading="lazy">
+                    </div>
+                    <div class="tech-name">Cloud Architecting</div>
+                    <p class="tech-desc">
+                        AWS Academy Graduate
+                    </p>
+                    <span class="tech-badge">Trained</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =======================================================================
          TECH STACK SECTION — Herramientas principales
-         Para agregar una tecnología nueva: duplica un bloque .tech-card y
-         cambia el --card-* CSS, el logo (img src) y el contenido de texto.
          ======================================================================= -->
     <section id="stack">
         <div class="stack-inner">
@@ -1582,7 +1559,6 @@
 
                 <!-- =====================
                      TECH CARD: PYTHON
-                     Color oficial: #3776AB (azul) / #FFD43B (amarillo)
                      ===================== -->
                 <div class="tech-card"
                      style="--card-glow: rgba(55,118,171,0.10);
@@ -1591,7 +1567,6 @@
                             --card-badge-text: #4d9de0;
                             --card-badge-border: rgba(55,118,171,0.35);">
                     <div class="tech-logo">
-                        <!-- Logo Python oficial (colores azul/amarillo) desde DevIcon CDN -->
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
                              alt="Python Logo" loading="lazy">
                     </div>
@@ -1605,7 +1580,6 @@
 
                 <!-- =====================
                      TECH CARD: JAVA
-                     Color oficial: #ED8B00 (naranja)
                      ===================== -->
                 <div class="tech-card"
                      style="--card-glow: rgba(237,139,0,0.09);
@@ -1614,7 +1588,6 @@
                             --card-badge-text: #e8a838;
                             --card-badge-border: rgba(237,139,0,0.35);">
                     <div class="tech-logo">
-                        <!-- Logo Java oficial (taza naranja) desde DevIcon CDN -->
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
                              alt="Java Logo" loading="lazy">
                     </div>
@@ -1628,7 +1601,6 @@
 
                 <!-- =====================
                      TECH CARD: POSTGRESQL
-                     Color oficial: #336791 (azul elefante)
                      ===================== -->
                 <div class="tech-card"
                      style="--card-glow: rgba(51,103,145,0.10);
@@ -1637,7 +1609,6 @@
                             --card-badge-text: #5b9ec9;
                             --card-badge-border: rgba(51,103,145,0.35);">
                     <div class="tech-logo">
-                        <!-- Logo PostgreSQL oficial (elefante azul) desde DevIcon CDN -->
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg"
                              alt="PostgreSQL Logo" loading="lazy">
                     </div>
@@ -1649,16 +1620,6 @@
                     <span class="tech-badge">Bases de Datos</span>
                 </div>
 
-                <!-- =====================================================================
-                     AGREGAR NUEVA TECNOLOGÍA:
-                     Copia un bloque .tech-card de arriba, cambia:
-                       1. --card-glow/border/badge-* con el color oficial de la tech
-                       2. <img src="..."> con la URL de DevIcon (reemplaza "python/python-original")
-                       3. tech-name, tech-desc y el texto del tech-badge
-                     URL DevIcon: https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/
-                                  [nombre]/[nombre]-original.svg
-                     ===================================================================== -->
-
             </div>
         </div>
     </section>
@@ -1666,23 +1627,6 @@
 
     <!-- =======================================================================
          PROJECTS SECTION — Índice académico agrupado por materia
-         
-         CÓMO AGREGAR UN PROYECTO REAL (cuando tengas código):
-         1. Dentro del .project-grid correspondiente (dentro de .subject-content),
-            reemplaza o añade un .project-card (ve la PLANTILLA comentada dentro
-            del primer grupo).
-         2. Cambia el nombre, descripción, tecnologías y el href del botón.
-         
-         CÓMO AGREGAR UNA NUEVA MATERIA (con acordeón + filtro):
-         1. Duplica un bloque .subject-group completo al final (ve el TEMPLATE
-            comentado al final de esta sección).
-         2. Cambia el texto del .period-badge, .subject-name, .subject-count y
-            el href del .subject-gh-link por la URL de tu nueva carpeta en GitHub.
-         3. Elige un slug corto para la materia (ej: "redes") y úsalo tanto en
-            data-subject del .subject-group como en un nuevo .filter-chip
-            (data-subject + onclick="setSubjectFilter('redes', this)") dentro
-            de #filterChips.
-         4. Agrega/reemplaza los .project-card dentro del .project-grid.
          ======================================================================= -->
     <section id="projects">
         <div class="projects-inner">
@@ -1697,9 +1641,6 @@
 
             <!-- =======================================================
                  FILTROS — búsqueda por nombre/tecnología + chips por materia
-                 Para agregar un chip de una materia nueva: duplica un
-                 .filter-chip y usa el mismo data-subject del nuevo
-                 .subject-group correspondiente.
                  ======================================================= -->
             <div class="projects-filters reveal">
                 <div class="filter-search">
@@ -1726,7 +1667,6 @@
 
             <!-- ==================================================================
                  MATERIA 1: 2026 - 1 - Lenguajes de Programación
-                 CARPETA REAL EN REPO: /2026 - 1 - Lenguajes de Programación
                  ================================================================== -->
             <div class="subject-group reveal" data-subject="lenguajes">
                 <div class="subject-header" role="button" tabindex="0" aria-expanded="false"
@@ -1744,7 +1684,7 @@
                         2026 — 1
                     </span>
                     <h3 class="subject-name">Lenguajes de Programación</h3>
-                    <span class="subject-count">2 proyectos</span>
+                    <span class="subject-count">3 proyectos</span>
                     <a href="https://github.com/raulgaray26/raulgaray26.github.io/tree/main/2026%20-%201%20-%20Lenguajes%20de%20Programaci%C3%B3n"
                        target="_blank" rel="noopener noreferrer" class="subject-gh-link"
                        onclick="event.stopPropagation()">
@@ -1826,13 +1766,42 @@
                         </div>
                     </div>
 
+                    <div class="project-card">
+                        <div class="project-card-top">
+                            <div class="project-file-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                     stroke="#bf5af2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                            </div>
+                            <div class="project-name">Vroom-Boom</div>
+                        </div>
+                        <p class="project-desc">
+                            Videojuego 2D desarrollado en Unity de carros de un solo jugador enfocado en la acción y supervivencia. El objetivo central del juego es conducir un vehículo por una autopista caótica, esquivando obstáculos y recolectando recursos para sobrevivir la mayor cantidad de tiempo o distancia posible.
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">Unity</span>
+                            <span class="project-tag">C#</span>
+                            <span class="project-tag">2D</span>
+                        </div>
+                        <div class="project-footer">
+                            <a href="https://github.com/raulgaray26/Vroom-Boom"
+                               target="_blank" rel="noopener noreferrer"
+                               class="project-link">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                                </svg>
+                                Ver Repositorio
+                            </a>
+                        </div>
+                    </div>
+
                 </div>
                 </div></div><!-- /subject-content -->
             </div>
 
             <!-- ==================================================================
                  MATERIA 2: 2026 - 1 - Análisis de Algoritmos
-                 CARPETA EN REPO: /2026 - 1 - Análisis de Algoritmos
                  ================================================================== -->
             <div class="subject-group reveal" data-subject="algoritmos">
                 <div class="subject-header" role="button" tabindex="0" aria-expanded="false"
@@ -1900,11 +1869,6 @@
                         </div>
                     </div>
 
-                    <div class="project-card placeholder">
-                        <div class="placeholder-plus">+</div>
-                        <div class="placeholder-filename">// proyecto_02.py</div>
-                        <div class="placeholder-note">— próximamente —</div>
-                    </div>
                 </div>
                 </div></div><!-- /subject-content -->
             </div><!-- /subject-group Análisis de Algoritmos -->
@@ -1912,7 +1876,6 @@
 
             <!-- ==================================================================
                  MATERIA 3: 2026 - 1 - Sistemas Distribuidos
-                 CARPETA EN REPO: /2026 - 1 - Sistemas Distribuidos
                  ================================================================== -->
             <div class="subject-group reveal" data-subject="distribuidos">
                 <div class="subject-header" role="button" tabindex="0" aria-expanded="false"
@@ -1930,7 +1893,7 @@
                         2026 — 1
                     </span>
                     <h3 class="subject-name">Sistemas Distribuidos</h3>
-                    <span class="subject-count">1 proyecto</span>
+                    <span class="subject-count">2 proyectos</span>
                     <a href="https://github.com/raulgaray26/raulgaray26.github.io/tree/main/2026%20-%201%20-%20Sistemas%20Distribuidos"
                        target="_blank" rel="noopener noreferrer" class="subject-gh-link"
                        onclick="event.stopPropagation()">
@@ -1982,53 +1945,43 @@
                         </div>
                     </div>
 
-                    <div class="project-card placeholder">
-                        <div class="placeholder-plus">+</div>
-                        <div class="placeholder-filename">// proyecto_02.html</div>
-                        <div class="placeholder-note">— próximamente —</div>
+                    <div class="project-card">
+                        <div class="project-card-top">
+                            <div class="project-file-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                     stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                                </svg>
+                            </div>
+                            <div class="project-name">Orchestask</div>
+                        </div>
+                        <p class="project-desc">
+                            Aplicación de tareas (crear, listar, editar, eliminar) dividida en dos partes, Backend y Frontend, cada una desplegada mediante Docker y Kubernetes en la máquina de un integrante distinto.
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">Docker</span>
+                            <span class="project-tag">Kubernetes</span>
+                            <span class="project-tag">Backend</span>
+                            <span class="project-tag">Frontend</span>
+                        </div>
+                        <div class="project-footer">
+                            <a href="https://github.com/raulgaray26/Orchestask"
+                               target="_blank" rel="noopener noreferrer"
+                               class="project-link">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                                </svg>
+                                Ver Repositorio
+                            </a>
+                        </div>
                     </div>
 
                 </div>
                 </div></div><!-- /subject-content -->
             </div>
-
-
-            <!-- ==================================================================
-                 NUEVA MATERIA (TEMPLATE — duplica este bloque para agregar materias):
-
-                 <div class="subject-group reveal" data-subject="[[slug-materia]]">
-                     <div class="subject-header" role="button" tabindex="0" aria-expanded="false"
-                          onclick="toggleSubject(this.closest('.subject-group'))"
-                          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSubject(this.closest('.subject-group'));}">
-                         <span class="subject-chevron" aria-hidden="true">
-                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                  stroke="currentColor" stroke-width="2.5"
-                                  stroke-linecap="round" stroke-linejoin="round">
-                                 <polyline points="9 18 15 12 9 6"/>
-                             </svg>
-                         </span>
-                         <span class="period-badge">
-                             <span style="width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;"></span>
-                             [[AÑO]] — [[PERIODO]]
-                         </span>
-                         <h3 class="subject-name">[[Nombre de la Materia]]</h3>
-                         <span class="subject-count">[[N]] proyecto(s)</span>
-                         <a href="[[URL_CARPETA_GITHUB]]" target="_blank" rel="noopener noreferrer"
-                            class="subject-gh-link" onclick="event.stopPropagation()">
-                             Ver en GitHub ↗
-                         </a>
-                     </div>
-                     <div class="subject-content"><div class="subject-content-inner">
-                     <div class="project-grid">
-                         [[ tarjetas de proyecto o placeholders ]]
-                     </div>
-                     </div></div>
-                 </div>
-
-                 No olvides agregar el chip correspondiente en #filterChips:
-                 <button class="filter-chip" data-subject="[[slug-materia]]"
-                         onclick="setSubjectFilter('[[slug-materia]]', this)">[[Nombre de la Materia]]</button>
-                 ================================================================== -->
 
         </div>
     </section>

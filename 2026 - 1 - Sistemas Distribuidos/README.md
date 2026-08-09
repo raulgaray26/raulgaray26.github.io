@@ -13,5 +13,10 @@ En este espacio se documentan y listan todos los proyectos académicos desarroll
 * **Estado:** Finalizado
 * **Repositorio Oficial:** [Link](https://github.com/raulgaray26/Inventario-Distribuido-Docker-Tailscale)
 
+### 2. [Orchestask 02 - Finalizado]
+* **Descripción:** Aplicación de tareas (crear, listar, editar, eliminar) dividida en dos partes, Backend y Frontend, cada una desplegada mediante Docker y Kubernetes en la máquina de un integrante distinto.
+* **Estado:** Finalizado
+* **Repositorio Oficial:** [Link](https://github.com/raulgaray26/Orchestask)
+
 ---
 [Volver al Portafolio Principal](https://github.com/raulgaray26/raulgaray26.github.io)

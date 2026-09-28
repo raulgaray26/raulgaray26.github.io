@@ -1,0 +1,16 @@
+/* =====================================================================
+   PROJECTS SECTION
+   ===================================================================== */
+#projects {
+    padding: 110px 24px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.projects-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.projects-header {
+    margin-bottom: 40px;
+}

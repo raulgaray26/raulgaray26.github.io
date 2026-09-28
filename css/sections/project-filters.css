@@ -1,0 +1,64 @@
+/* =====================================================================
+   PROJECTS FILTERS — Búsqueda + chips por materia
+   ===================================================================== */
+.projects-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
+}
+
+.filter-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 16px;
+    max-width: 420px;
+    transition: var(--transition);
+}
+.filter-search:focus-within {
+    border-color: rgba(10, 132, 255, 0.45);
+    background: rgba(10, 132, 255, 0.04);
+}
+.filter-search svg { flex-shrink: 0; color: var(--text-muted); }
+.filter-search input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    width: 100%;
+}
+.filter-search input::placeholder { color: var(--text-muted); }
+
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+.filter-chip {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 7px 15px;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+.filter-chip:hover {
+    border-color: rgba(255,255,255,0.22);
+    color: var(--text-primary);
+}
+.filter-chip.active {
+    background: var(--accent-soft);
+    border-color: rgba(10, 132, 255, 0.45);
+    color: var(--accent);
+}

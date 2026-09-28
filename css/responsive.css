@@ -1,0 +1,30 @@
+/* =====================================================================
+   RESPONSIVE — TABLET (≤ 860px)
+   ===================================================================== */
+@media (max-width: 860px) {
+    .nav-links    { display: none; }
+    .nav-gh-btn   { display: none; }
+    .hamburger    { display: flex; }
+
+    .about-grid         { grid-template-columns: 1fr; gap: 40px; }
+    .stack-grid         { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+    .project-grid       { grid-template-columns: 1fr; }
+    .structure-inner    { grid-template-columns: 1fr; gap: 40px; }
+    .subject-gh-link    { display: none; }
+}
+
+/* =====================================================================
+   RESPONSIVE — MOBILE (≤ 480px)
+   ===================================================================== */
+@media (max-width: 480px) {
+    #hero { padding: 95px 18px 70px; }
+
+    .hero-cta { flex-direction: column; align-items: flex-start; }
+    .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+
+    .contact-row { flex-direction: column; align-items: center; }
+    .contact-card { width: 100%; max-width: 320px; flex-direction: row; gap: 16px; padding: 18px 20px; }
+    .contact-card:hover { transform: translateX(4px) translateY(0); }
+
+    .footer-inner { flex-direction: column; text-align: center; }
+}

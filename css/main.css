@@ -1,0 +1,33 @@
+/* =====================================================================
+   MAIN.CSS — Punto de entrada de los estilos
+   El ORDEN de los @import es el orden de la cascada original: no lo
+   cambies sin revisar (responsive.css debe ir siempre al final).
+   ===================================================================== */
+
+/* Base */
+@import url("base/variables.css");
+@import url("base/reset.css");
+@import url("base/utilities.css");
+@import url("base/animations.css");
+
+/* Componentes globales */
+@import url("components/nav.css");
+@import url("components/mobile-menu.css");
+
+/* Secciones (en el orden en que aparecen en la página) */
+@import url("sections/hero.css");
+@import url("sections/about.css");
+@import url("sections/certifications.css");
+@import url("sections/stack.css");
+@import url("sections/projects.css");
+@import url("sections/project-filters.css");
+@import url("sections/project-subjects.css");
+@import url("sections/project-cards.css");
+@import url("sections/structure.css");
+@import url("sections/contact.css");
+
+/* Footer */
+@import url("components/footer.css");
+
+/* Media queries (siempre al final para poder sobrescribir) */
+@import url("responsive.css");

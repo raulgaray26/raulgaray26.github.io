@@ -1,0 +1,26 @@
+/* =====================================================================
+   ABOUT SECTION
+   ===================================================================== */
+#about {
+    padding: 110px 24px;
+}
+
+.about-grid {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 72px;
+    align-items: center;
+}
+
+.about-text p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.85;
+    margin-bottom: 18px;
+}
+.about-text p strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}

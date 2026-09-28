@@ -1,0 +1,146 @@
+/* =====================================================================
+   FOLDER STRUCTURE SECTION
+   ===================================================================== */
+#structure {
+    padding: 90px 24px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.structure-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+}
+
+/* Árbol de archivos estilo VSCode */
+.vscode-explorer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-family: var(--font-mono);
+}
+
+.vscode-titlebar {
+    background: var(--surface-raised);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vscode-dots {
+    display: flex;
+    gap: 6px;
+}
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot-r { background: #ff5f56; }
+.dot-y { background: #febc2e; }
+.dot-g { background: #28c840; }
+
+.vscode-tab {
+    font-size: 0.73rem;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+.vscode-body {
+    padding: 12px 0;
+    font-size: 0.8rem;
+    line-height: 2.0;
+}
+
+.tree-row {
+    padding: 1px 0 1px 16px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background var(--transition);
+}
+.tree-row:hover { background: rgba(255,255,255,0.03); }
+
+/* Colores VSCode para el explorador */
+.c-root   { color: var(--text-primary); font-weight: 600; }
+.c-folder { color: #E5C07B; }  /* Amarillo VSCode - carpetas */
+.c-html   { color: #E06C75; }  /* Rojo VSCode - HTML */
+.c-md     { color: #98C379; }  /* Verde VSCode - Markdown */
+.c-py     { color: #61AFEF; }  /* Azul VSCode - Python */
+.c-java   { color: #C678DD; }  /* Morado VSCode - Java */
+.c-sql    { color: #56B6C2; }  /* Cyan VSCode - SQL */
+.c-arrow  { color: var(--text-muted); margin-right: 2px; }
+.c-note   { color: var(--text-muted); font-size: 0.7rem; margin-left: 6px; opacity: 0.7; }
+
+/* Guía de navegación */
+.structure-guide p {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.75;
+    margin-bottom: 16px;
+}
+
+.rule-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.example-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #98C379;
+    margin-bottom: 20px;
+}
+
+.guide-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.guide-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+.step-num {
+    width: 22px; height: 22px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(10,132,255,0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+.step-body {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+.step-body code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    color: #98C379;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 4px;
+}

@@ -1,0 +1,42 @@
+/* =====================================================================
+   VARIABLES GLOBALES — Paleta Apple Dark + acentos VSCode
+   Modifica aquí los colores para personalizar toda la página.
+   ===================================================================== */
+:root {
+    /* Colores de fondo — inspirados en Apple Dark Mode */
+    --bg:              #1c1c1e;    /* Fondo base (no completamente negro) */
+    --surface:         #2c2c2e;    /* Superficie de tarjetas */
+    --surface-raised:  #3a3a3c;    /* Superficie elevada / hover */
+    --surface-glass:   rgba(44, 44, 46, 0.72);
+
+    /* Bordes sutiles */
+    --border:          rgba(255, 255, 255, 0.10);
+    --border-subtle:   rgba(255, 255, 255, 0.05);
+
+    /* Tipografía */
+    --text-primary:    #f5f5f7;   /* Blanco Apple */
+    --text-secondary:  #a8a8b0;   /* Gris medio */
+    --text-muted:      #636366;   /* Gris oscuro */
+
+    /* Acento principal — Azul Apple (dark mode) */
+    --accent:          #0a84ff;
+    --accent-soft:     rgba(10, 132, 255, 0.10);
+    --accent-glow:     rgba(10, 132, 255, 0.28);
+
+    /* Colores de estado */
+    --green:           #30d158;
+    --orange:          #ff9f0a;
+    --purple:          #bf5af2;
+    --red:             #ff453a;
+
+    /* Fuentes */
+    --font-display:    'Syne', sans-serif;
+    --font-body:       'DM Sans', sans-serif;
+    --font-mono:       'JetBrains Mono', monospace;
+
+    /* Radios y transiciones */
+    --radius:          12px;
+    --radius-lg:       20px;
+    --transition:      0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --max-width:       1100px;
+}

@@ -1,0 +1,48 @@
+<!-- =======================================================================
+     PROJECTS SECTION — Índice académico agrupado por materia
+     Datos en _data/subjects.yml
+     ======================================================================= -->
+<section id="projects">
+    <div class="projects-inner">
+
+        <div class="projects-header reveal">
+            <span class="section-tag">// índice académico</span>
+            <h2 class="section-title">Proyectos Académicos</h2>
+            <p class="section-subtitle">
+                Trabajo organizado por materia, siguiendo la nomenclatura oficial de carpetas del repositorio.
+            </p>
+        </div>
+
+        <!-- =======================================================
+             FILTROS — búsqueda por nombre/tecnología + chips por materia
+             ======================================================= -->
+        <div class="projects-filters reveal">
+            <div class="filter-search">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="projectSearch" placeholder="Buscar por nombre o tecnología..." aria-label="Buscar proyectos">
+            </div>
+            <div class="filter-chips" id="filterChips">
+                <button type="button" class="filter-chip active" data-subject="all" aria-pressed="true">Todos</button>
+                {%- for subject in site.data.subjects %}
+                <button type="button" class="filter-chip" data-subject="{{ subject.id }}" aria-pressed="false">{{ subject.name }}</button>
+                {%- endfor %}
+            </div>
+        </div>
+
+        {%- for subject in site.data.subjects %}
+
+        {% include components/subject-group.html subject=subject %}
+        {%- endfor %}
+
+        <!-- Mensaje cuando la búsqueda no encuentra nada -->
+        <p class="projects-empty" id="projectsEmpty" hidden>
+            No se encontraron proyectos para esa búsqueda.
+        </p>
+
+    </div>
+</section>

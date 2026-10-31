@@ -1,0 +1,24 @@
+{%- comment -%}
+    Tarjeta de proyecto. Parámetro: project → elemento de subject.projects (_data/subjects.yml)
+{%- endcomment -%}
+{%- assign project = include.project -%}
+<div class="project-card">
+    <div class="project-card-top">
+        <div class="project-file-icon">
+            {% include icons/projects/{{ project.icon }}.html color=project.icon_color %}
+        </div>
+        <div class="project-name">{{ project.name }}</div>
+    </div>
+    <p class="project-desc">{{ project.description }}</p>
+    <div class="project-tags">
+        {%- for tag in project.tags %}
+        <span class="project-tag">{{ tag }}</span>
+        {%- endfor %}
+    </div>
+    <div class="project-footer">
+        <a href="{{ project.repo }}" target="_blank" rel="noopener noreferrer" class="project-link">
+            {% include icons/github.html size=11 %}
+            Ver Repositorio
+        </a>
+    </div>
+</div>

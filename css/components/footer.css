@@ -19,6 +19,7 @@ footer {
     font-size: 0.78rem;
     color: var(--text-muted);
 }
+.footer-logo { color: var(--accent); }
 .footer-right {
     display: flex;
     align-items: center;

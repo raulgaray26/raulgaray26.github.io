@@ -1,0 +1,61 @@
+# =====================================================================
+# STACK TECNOLÓGICO — sección "Stack Tecnológico"
+#   icon   → nombre del ícono en devicon (icons/<icon>/<icon>-original.svg)
+#   rgb    → color de la tarjeta en formato "R,G,B" (brillo y bordes)
+#   text   → color del texto de la etiqueta
+# La grilla es de 3 columnas: mantén múltiplos de 3 para filas completas.
+# =====================================================================
+
+- name: "Python"
+  icon: python
+  description: >-
+    Lenguaje principal para scripting, algoritmos y desarrollo backend.
+    Limpio, versátil y con un ecosistema enorme.
+  badge: "Lenguaje Principal"
+  rgb: "55,118,171"
+  text: "#4d9de0"
+
+- name: "Java"
+  icon: java
+  description: >-
+    Para diseño orientado a objetos, patrones de diseño y sistemas
+    empresariales con tipado fuerte y alto rendimiento.
+  badge: "OOP & Sistemas"
+  rgb: "237,139,0"
+  text: "#e8a838"
+
+- name: "PostgreSQL"
+  icon: postgresql
+  description: >-
+    Base de datos relacional para diseño de esquemas, consultas
+    complejas y persistencia de datos bien estructurada.
+  badge: "Bases de Datos"
+  rgb: "51,103,145"
+  text: "#5b9ec9"
+
+- name: "JavaScript"
+  icon: javascript
+  description: >-
+    Lógica del lado del cliente e interactividad para aplicaciones web,
+    desde manipulación del DOM hasta frameworks modernos.
+  badge: "Web & Interactividad"
+  rgb: "247,223,30"
+  text: "#f7df1e"
+
+- name: "HTML"
+  icon: html5
+  description: >-
+    Estructura semántica y accesible de páginas y aplicaciones web,
+    la base de toda interfaz en el navegador.
+  badge: "Estructura Web"
+  rgb: "227,79,38"
+  text: "#f06529"
+
+- name: "CSS"
+  icon: css3
+  description: >-
+    Diseño visual, layouts responsivos con Flexbox y Grid y animaciones,
+    junto a frameworks como Tailwind CSS.
+  badge: "Estilos & Layout"
+  rgb: "21,114,182"
+  text: "#3d9be9"

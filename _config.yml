@@ -1,0 +1,28 @@
+# =====================================================================
+# CONFIGURACIÓN DE JEKYLL
+# GitHub Pages compila este sitio automáticamente con Jekyll en cada push.
+# Los cambios en este archivo requieren reiniciar `jekyll serve` en local.
+# =====================================================================
+
+title: "Raúl Garay | Portafolio Académico"
+description: "Portafolio académico de Raúl Garay — Estudiante de Ingeniería en Computación en la UEES"
+og_description: "Portafolio de proyectos académicos — Ingeniería en Computación UEES"
+author: "Raúl Alejandro Garay Vinueza"
+url: "https://raulgaray26.github.io"
+repo_url: "https://github.com/raulgaray26/raulgaray26.github.io"
+
+# ---------------------------------------------------------------------
+# DATOS ACADÉMICOS ACTUALES — se muestran en el Hero y en "Sobre mí".
+# Actualízalos al empezar cada periodo.
+# ---------------------------------------------------------------------
+current_period: "2026-2"
+current_semester: "Sexto Semestre"
+
+# Íconos del stack (versión fija para que no cambien sin aviso)
+devicon_cdn: "https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons"
+
+# Archivos que no deben publicarse en el sitio
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,108 @@
+<!-- =======================================================================
+     FOLDER STRUCTURE SECTION — Guía de navegación del repositorio
+     El árbol y los ejemplos se generan desde _data/subjects.yml
+     ======================================================================= -->
+<section id="structure">
+    <div class="structure-inner">
+
+        <!-- Árbol de archivos estilo VS Code Explorer -->
+        <div class="reveal">
+            <div class="vscode-explorer" role="img" aria-label="Estructura de carpetas del repositorio">
+                <div class="vscode-titlebar">
+                    <div class="vscode-dots" aria-hidden="true">
+                        <span class="dot dot-r"></span>
+                        <span class="dot dot-y"></span>
+                        <span class="dot dot-g"></span>
+                    </div>
+                    <span class="vscode-tab">EXPLORER — raulgaray26.github.io</span>
+                </div>
+                <div class="vscode-body">
+                    <!-- Raíz -->
+                    <div class="tree-row">
+                        <span class="c-folder">▼</span>
+                        <span class="c-root">raulgaray26.github.io</span>
+                    </div>
+                    <div class="tree-row tree-depth-1">
+                        <span class="c-arrow">│&nbsp;&nbsp;├─</span>
+                        <span class="c-html">index.html</span>
+                        <span class="c-note">← esta página</span>
+                    </div>
+                    <div class="tree-row tree-depth-1">
+                        <span class="c-arrow">│&nbsp;&nbsp;├─</span>
+                        <span class="c-md">README.md</span>
+                    </div>
+                    {%- for subject in site.data.subjects %}
+                    {%- assign count = subject.projects | size %}
+                    <!-- {{ subject.year }} - {{ subject.term }} - {{ subject.name }} -->
+                    <div class="tree-row tree-depth-1">
+                        <span class="c-arrow">│&nbsp;&nbsp;├─</span>
+                        <span class="c-folder">▼ {{ subject.year }} - {{ subject.term }} - {{ subject.name }}</span>
+                    </div>
+                    <div class="tree-row tree-depth-2">
+                        <span class="c-arrow">│&nbsp;&nbsp;&nbsp;&nbsp;└─</span>
+                        <span class="c-md">README.md</span>
+                        <span class="c-note">→ {{ count }} {% if count == 1 %}proyecto{% else %}proyectos{% endif %}</span>
+                    </div>
+                    {%- endfor %}
+                    <!-- Futura carpeta (placeholder genérico) -->
+                    <div class="tree-row tree-depth-1 tree-placeholder">
+                        <span class="c-arrow">│&nbsp;&nbsp;└─</span>
+                        <span class="c-folder">▶ [Año - Periodo - Materia]/</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guía textual de navegación -->
+        <div class="structure-guide reveal">
+            <span class="section-tag">// cómo navegar</span>
+            <h2 class="section-title">Estructura del Repositorio</h2>
+            <p>
+                Cada materia tiene su propia carpeta en la raíz del repositorio, siguiendo
+                una nomenclatura consistente que facilita la navegación y la evaluación académica.
+            </p>
+
+            <div class="rule-box">
+                📂 &nbsp;[AÑO] - [PERIODO] - [Nombre de Materia]
+            </div>
+
+            <div class="example-box">
+                {%- for subject in site.data.subjects %}
+                ✓ &nbsp;{{ subject.year }} - {{ subject.term }} - {{ subject.name }}{% unless forloop.last %}<br>{% endunless %}
+                {%- endfor %}
+            </div>
+
+            <ul class="guide-steps">
+                <li class="guide-step">
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                        Entra al <a href="{{ site.repo_url }}" target="_blank" rel="noopener noreferrer">repositorio en GitHub</a>
+                        o presiona el botón "Ver en GitHub" de cada materia en esta página.
+                    </div>
+                </li>
+                <li class="guide-step">
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                        Selecciona la carpeta de la materia que te interesa — el nombre indica
+                        el año, periodo y asignatura de forma directa.
+                    </div>
+                </li>
+                <li class="guide-step">
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                        Cada carpeta contiene un <code>README.md</code> con la descripción de la
+                        materia y la lista de sus proyectos, con su estado actual.
+                    </div>
+                </li>
+                <li class="guide-step">
+                    <div class="step-num">4</div>
+                    <div class="step-body">
+                        Cada proyecto vive en su propio repositorio independiente: ahí encontrarás
+                        el código fuente, instrucciones de ejecución y documentación técnica.
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</section>

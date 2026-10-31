@@ -6,7 +6,7 @@ En este espacio se documentan y listan todos los proyectos académicos desarroll
 
 ## Proyectos del Curso
 
-*Actualmente en desarrollo. Los proyectos se irán enlazando conforme se completen durante el semestre.*
+*Curso Terminado.*
 
 ### 1. [Sistema de Inventario 01 - Finalizado]
 * **Descripción:** Sistema de inventario de productos distribuido en contenedores Docker, donde cada componente se ejecuta en máquinas físicas diferentes y se comunican entre sí a través de una red privada virtual usando Tailscale. El objetivo es que experimenten de forma práctica los conceptos de contenerización, comunicación entre servicios distribuidos y persistencia de datos.

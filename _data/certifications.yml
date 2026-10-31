@@ -1,0 +1,31 @@
+# =====================================================================
+# CERTIFICACIONES — sección "Certificaciones"
+#   image  → ruta dentro de assets/img/badges/
+#   url    → enlace público de verificación (Credly)
+#   rgb    → color de la tarjeta en formato "R,G,B" (brillo y bordes)
+#   text   → color del texto de la etiqueta
+# =====================================================================
+
+- name: "Data Engineering"
+  issuer: "AWS Academy Graduate"
+  image: "assets/img/badges/aws-data-engineering.png"
+  url: "https://www.credly.com/badges/f9d4834e-c42f-48b1-af8e-754d2b4877dd"
+  badge: "Trained"
+  rgb: "255,153,0"
+  text: "#ff9f0a"
+
+- name: "Cloud Architecting"
+  issuer: "AWS Academy Graduate"
+  image: "assets/img/badges/aws-cloud-architecting.png"
+  url: "https://www.credly.com/badges/78f554cb-27ec-488d-932a-640285078d29"
+  badge: "Trained"
+  rgb: "255,153,0"
+  text: "#ff9f0a"
+
+- name: "Cloud Developing"
+  issuer: "AWS Academy Graduate"
+  image: "assets/img/badges/aws-cloud-developing.png"
+  url: "https://www.credly.com/badges/51e4681a-bf8f-4926-966a-cc3eac540d41"
+  badge: "Trained"
+  rgb: "255,153,0"
+  text: "#ff9f0a"

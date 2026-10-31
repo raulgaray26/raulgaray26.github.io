@@ -1,0 +1,22 @@
+<!-- =======================================================================
+     TECH STACK SECTION — datos en _data/stack.yml
+     ======================================================================= -->
+<section id="stack">
+    <div class="stack-inner">
+        <div class="stack-header reveal">
+            <span class="section-tag">// herramientas</span>
+            <h2 class="section-title">Stack Tecnológico</h2>
+            <p class="section-subtitle">
+                Mis lenguajes y herramientas principales para diseñar e implementar soluciones de software estructuradas.
+            </p>
+        </div>
+
+        <div class="stack-grid reveal-stagger">
+            {%- for tech in site.data.stack %}
+            {%- capture tech_img %}{{ site.devicon_cdn }}/{{ tech.icon }}/{{ tech.icon }}-original.svg{% endcapture %}
+            {%- capture tech_alt %}{{ tech.name }} Logo{% endcapture %}
+            {% include components/tech-card.html item=tech img=tech_img alt=tech_alt desc=tech.description %}
+            {%- endfor %}
+        </div>
+    </div>
+</section>

@@ -14,3 +14,12 @@
 .projects-header {
     margin-bottom: 40px;
 }
+
+/* Mensaje cuando la búsqueda no tiene resultados */
+.projects-empty {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 32px 0;
+}

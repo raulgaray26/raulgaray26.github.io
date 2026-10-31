@@ -9,7 +9,7 @@ En este espacio se documentan y listan todos los proyectos académicos desarroll
 *Curso Terminado.*
 
 ### 1. [Aplicación de Rutas de Evacuación en Caso de Sismos 01 - Finalizado]
-* **Descripción:** Implementación de algoritmos de grafos para una aplicación de rutas de evacuación en caso de sismo, aplicada al centro comercial La Rotonda..
+* **Descripción:** Implementación de algoritmos de grafos para una aplicación de rutas de evacuación en caso de sismo, aplicada al centro comercial La Rotonda.
 * **Estado:** Finalizado
 * **Repositorio Oficial:** [Link](https://github.com/ueesaalg/aalg_act2_2p_ord1_26_grupo1)
 

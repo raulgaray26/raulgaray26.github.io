@@ -1,5 +1,8 @@
 // =====================================================================
 // 4. NAV ACTIVE LINK — Resalta el link de nav de la sección visible
+//    Usa una franja horizontal en el centro de la pantalla (rootMargin)
+//    en lugar de un % de la sección: así también funciona con secciones
+//    más altas que la pantalla (p. ej. Proyectos con materias abiertas).
 // =====================================================================
 export function initActiveNavLink() {
     const sections = document.querySelectorAll('section[id]');
@@ -11,13 +14,11 @@ export function initActiveNavLink() {
                 if (!entry.isIntersecting) return;
                 const id = entry.target.id;
                 navLinks.forEach(link => {
-                    const active = link.getAttribute('href') === `#${id}`;
-                    link.style.color = active ? 'var(--text-primary)' : '';
-                    link.classList.toggle('active', active);
+                    link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
                 });
             });
         },
-        { threshold: 0.45 }
+        { rootMargin: '-45% 0px -50% 0px' }
     );
 
     sections.forEach(s => navObserver.observe(s));
@@ -25,18 +26,14 @@ export function initActiveNavLink() {
 
 // =====================================================================
 // 5. NAV SCROLL BORDER — Sombra/borde más visible al hacer scroll
+//    (los estilos de .scrolled viven en css/components/nav.css)
 // =====================================================================
 export function initNavScrollBorder() {
     const navEl = document.getElementById('mainNav');
     if (!navEl) return;
 
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 30) {
-            navEl.style.borderBottomColor = 'rgba(255,255,255,0.09)';
-            navEl.style.boxShadow = '0 1px 0 rgba(255,255,255,0.04)';
-        } else {
-            navEl.style.borderBottomColor = 'rgba(255,255,255,0.04)';
-            navEl.style.boxShadow = 'none';
-        }
-    }, { passive: true });
+    const update = () => navEl.classList.toggle('scrolled', window.scrollY > 30);
+
+    window.addEventListener('scroll', update, { passive: true });
+    update(); // Estado correcto si la página carga ya scrolleada
 }

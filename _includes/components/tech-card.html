@@ -1,0 +1,34 @@
+{%- comment -%}
+    Tarjeta de tecnología / certificación.
+    Parámetros:
+      item  → elemento de _data/stack.yml o _data/certifications.yml
+      img   → URL de la imagen
+      alt   → texto alternativo de la imagen
+      desc  → texto bajo el nombre
+      url   → (opcional) si existe, la tarjeta es un enlace
+      class → (opcional) clase extra para .tech-logo
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- capture card_style -%}
+--card-glow: rgba({{ item.rgb }},0.10);
+--card-border: rgba({{ item.rgb }},0.50);
+--card-badge-bg: rgba({{ item.rgb }},0.10);
+--card-badge-text: {{ item.text }};
+--card-badge-border: rgba({{ item.rgb }},0.35);
+{%- endcapture -%}
+{%- if include.url %}
+<a class="tech-card" href="{{ include.url }}" target="_blank" rel="noopener noreferrer" style="{{ card_style | strip_newlines }}">
+{%- else %}
+<div class="tech-card" style="{{ card_style | strip_newlines }}">
+{%- endif %}
+    <div class="tech-logo{% if include.class %} {{ include.class }}{% endif %}">
+        <img src="{{ include.img }}" alt="{{ include.alt }}" loading="lazy">
+    </div>
+    <div class="tech-name">{{ item.name }}</div>
+    <p class="tech-desc">{{ include.desc }}</p>
+    <span class="tech-badge">{{ item.badge }}</span>
+{%- if include.url %}
+</a>
+{%- else %}
+</div>
+{%- endif %}

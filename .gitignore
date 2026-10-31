@@ -1,0 +1,5 @@
+# Salida y caché de Jekyll (vista previa local)
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/

@@ -1,0 +1,21 @@
+<!-- =======================================================================
+     CERTIFICATIONS SECTION — datos en _data/certifications.yml
+     ======================================================================= -->
+<section id="certifications">
+    <div class="stack-inner">
+        <div class="stack-header reveal">
+            <span class="section-tag">// logros</span>
+            <h2 class="section-title">Certificaciones</h2>
+            <p class="section-subtitle">
+                Validaciones oficiales de conocimientos técnicos y arquitectura en la nube.
+            </p>
+        </div>
+
+        <div class="cert-grid reveal-stagger">
+            {%- for cert in site.data.certifications %}
+            {%- capture cert_alt %}{{ cert.issuer }} - {{ cert.name }}{% endcapture %}
+            {% include components/tech-card.html item=cert url=cert.url img=cert.image alt=cert_alt desc=cert.issuer class="cert-logo" %}
+            {%- endfor %}
+        </div>
+    </div>
+</section>

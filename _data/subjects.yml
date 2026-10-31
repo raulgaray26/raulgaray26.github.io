@@ -1,0 +1,122 @@
+# =====================================================================
+# MATERIAS Y PROYECTOS
+# Fuente única de: chips de filtro, sección "Proyectos Académicos" y
+# árbol/ejemplos de "Estructura del Repositorio".
+#
+# Para agregar una materia:
+#   1. Añade un bloque aquí (orden: del periodo más reciente al más antiguo).
+#   2. Crea la carpeta "[AÑO] - [PERIODO] - [Nombre]" con su README.md.
+#
+# Campos de la materia:
+#   id      → identificador del chip de filtro (sin espacios)
+#   year    → año académico
+#   term    → periodo (1 o 2)
+#   name    → nombre exacto de la materia (igual que en la carpeta)
+#   color   → variable CSS del punto del periodo: green, orange, purple, red, pink
+#
+# Campos de cada proyecto:
+#   icon        → archivo en _includes/icons/projects/ (sin .html)
+#   icon_color  → color del trazo del ícono
+#   tags        → tecnologías (también se usan en el buscador)
+#   repo        → enlace al repositorio
+# =====================================================================
+
+- id: web
+  year: 2026
+  term: 2
+  name: "Desarrollo de Aplicaciones Web"
+  color: pink
+  projects:
+    - name: "SPARE — Frontend"
+      icon: calendar
+      icon_color: "#ff375f"
+      description: >-
+        Sistema de Planificación Académica y Reservas de Espacios para la UEES.
+        Frontend desarrollado en Angular con Tailwind CSS; mi grupo trabajó
+        específicamente en la rama grupo-2-planificacion.
+      tags: [Angular, Tailwind CSS]
+      repo: "https://github.com/uees-ucom351-po2-2026/spare-frontend/tree/grupo-2-planificacion"
+
+- id: lenguajes
+  year: 2026
+  term: 1
+  name: "Lenguajes de Programación"
+  color: green
+  projects:
+    - name: "Prolog-Game"
+      icon: terminal
+      icon_color: "#ff453a"
+      description: >-
+        Juego de rol cuyo núcleo lógico opera sobre una base de conocimiento en Prolog
+        para gestionar reglas, ataques, inventario y misiones. Se integra con una capa
+        construida en Laravel que actúa como puente para recibir instrucciones y
+        presentar los resultados de la simulación.
+      tags: [Prolog, PHP, Laravel, Blade]
+      repo: "https://github.com/raulgaray26/prolog-game"
+
+    - name: "StadiumHub"
+      icon: code
+      icon_color: "#777BB4"
+      description: >-
+        Sistema de Mantenimiento de Estadios - FIFA 2026. Plataforma web desarrollada en
+        Laravel para la gestión integral de las sedes mundialistas. Conecta y agiliza el
+        flujo de trabajo de roles clave mediante un acceso unificado, garantizando el
+        estado óptimo de cada recinto.
+      tags: [PHP, Laravel, Blade, Bootstrap, CSS, JavaScript]
+      repo: "https://github.com/raulgaray26/StadiumHub"
+
+    - name: "Vroom-Boom"
+      icon: play
+      icon_color: "#bf5af2"
+      description: >-
+        Videojuego 2D desarrollado en Unity de carros de un solo jugador enfocado en la
+        acción y supervivencia. El objetivo central del juego es conducir un vehículo por
+        una autopista caótica, esquivando obstáculos y recolectando recursos para
+        sobrevivir la mayor cantidad de tiempo o distancia posible.
+      tags: [Unity, "C#", 2D]
+      repo: "https://github.com/raulgaray26/Vroom-Boom"
+
+- id: algoritmos
+  year: 2026
+  term: 1
+  name: "Análisis de Algoritmos"
+  color: orange
+  projects:
+    - name: "Rutas de Evacuación — Sismos"
+      icon: clock
+      icon_color: "#30d158"
+      description: >-
+        Aplicación de rutas de evacuación en caso de sismo para el centro comercial
+        La Rotonda, mediante algoritmos de grafos. Considera las puertas de
+        entrada/salida y los pasillos entre locales, calculando tanto la ruta óptima de
+        evacuación desde cualquier punto como rutas alternativas si la principal se
+        encuentra bloqueada.
+      tags: [Python, JavaScript, CSS, HTML]
+      repo: "https://github.com/ueesaalg/aalg_act2_2p_ord1_26_grupo1"
+
+- id: distribuidos
+  year: 2026
+  term: 1
+  name: "Sistemas Distribuidos"
+  color: purple
+  projects:
+    - name: "Sistema de Inventario Distribuido"
+      icon: containers
+      icon_color: "#2496ED"
+      description: >-
+        Arquitectura basada en contenedores distribuidos en diferentes máquinas físicas.
+        Los servicios se comunican a través de una red privada virtual usando Tailscale
+        para experimentar con contenerización, comunicación de servicios distribuidos y
+        persistencia.
+      tags: [Docker, Tailscale, JavaScript, HTML, CSS]
+      repo: "https://github.com/raulgaray26/Inventario-Distribuido-Docker-Tailscale"
+
+    - name: "Orchestask"
+      icon: servers
+      icon_color: "#0a84ff"
+      description: >-
+        Aplicación de tareas (crear, listar, editar, eliminar) dividida en dos partes,
+        Backend y Frontend, cada una desplegada mediante Docker y Kubernetes en la
+        máquina de un integrante distinto.
+      tags: [Docker, Kubernetes, Backend, Frontend]
+      repo: "https://github.com/raulgaray26/Orchestask"

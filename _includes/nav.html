@@ -1,0 +1,49 @@
+<!-- =======================================================================
+     NAVEGACIÓN — Barra fija superior (Apple frosted glass style)
+     Los links se definen una sola vez (nav_links) y se usan
+     tanto en la barra de escritorio como en el menú móvil.
+     ======================================================================= -->
+{%- capture nav_links -%}
+<li><a href="#about">Sobre mí</a></li>
+<li><a href="#certifications">Certificaciones</a></li>
+<li><a href="#stack">Stack</a></li>
+<li><a href="#projects">Proyectos</a></li>
+<li><a href="#structure">Estructura</a></li>
+<li><a href="#contact">Contacto</a></li>
+{%- endcapture %}
+<nav id="mainNav" aria-label="Navegación principal">
+    <div class="nav-inner">
+
+        <!-- Logo: < RG /> — estilo JSX -->
+        <a href="#hero" class="nav-logo" aria-label="Inicio">
+            <span class="bracket">&lt;</span>
+            <span class="initials">RG</span>
+            <span class="bracket">&nbsp;/&gt;</span>
+        </a>
+
+        <!-- Links de navegación (desktop) -->
+        <ul class="nav-links">
+            {{ nav_links }}
+        </ul>
+
+        <!-- Botón GitHub en nav (desktop) -->
+        <a href="https://github.com/raulgaray26" target="_blank" rel="noopener noreferrer"
+           class="nav-gh-btn" title="GitHub de Raúl Garay">
+            {% include icons/github.html size=15 %}
+            GitHub
+        </a>
+
+        <!-- Botón hamburger (solo visible en móvil) -->
+        <button type="button" class="hamburger" id="hamburger"
+                aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Menú móvil overlay -->
+<ul class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+    {{ nav_links }}
+</ul>

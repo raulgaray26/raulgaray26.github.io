@@ -6,12 +6,30 @@
 # La grilla es de 3 columnas: mantén múltiplos de 3 para filas completas.
 # =====================================================================
 
+- name: "JavaScript"
+  icon: javascript
+  description: >-
+    Mi lenguaje principal: lógica del lado del cliente e interactividad,
+    desde la manipulación del DOM hasta frameworks y dashboards modernos.
+  badge: "Lenguaje Principal"
+  rgb: "247,223,30"
+  text: "#f7df1e"
+
+- name: "TypeScript"
+  icon: typescript
+  description: >-
+    JavaScript con tipado estático para aplicaciones grandes y mantenibles,
+    tanto en el frontend con Angular como en el backend con NestJS.
+  badge: "Tipado & Escala"
+  rgb: "49,120,198"
+  text: "#4a9fe8"
+
 - name: "Python"
   icon: python
   description: >-
-    Lenguaje principal para scripting, algoritmos y desarrollo backend.
-    Limpio, versátil y con un ecosistema enorme.
-  badge: "Lenguaje Principal"
+    Para algoritmos, scripting y procesamiento masivo de datos con PySpark,
+    además de modelos de machine learning y APIs con FastAPI.
+  badge: "Datos & Algoritmos"
   rgb: "55,118,171"
   text: "#4d9de0"
 
@@ -33,14 +51,23 @@
   rgb: "51,103,145"
   text: "#5b9ec9"
 
-- name: "JavaScript"
-  icon: javascript
+- name: "Docker"
+  icon: docker
   description: >-
-    Lógica del lado del cliente e interactividad para aplicaciones web,
-    desde manipulación del DOM hasta frameworks modernos.
-  badge: "Web & Interactividad"
-  rgb: "247,223,30"
-  text: "#f7df1e"
+    Contenerización y orquestación de servicios con Docker Compose y
+    Kubernetes, para entornos reproducibles y despliegues distribuidos.
+  badge: "Contenedores & Despliegue"
+  rgb: "36,150,237"
+  text: "#2496ed"
+
+- name: "Angular"
+  icon: angular
+  description: >-
+    Framework para aplicaciones web de una sola página, con componentes,
+    servicios e inyección de dependencias, junto a Tailwind CSS.
+  badge: "Framework Frontend"
+  rgb: "221,0,49"
+  text: "#ff4d6d"
 
 - name: "HTML"
   icon: html5

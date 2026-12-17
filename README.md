@@ -15,12 +15,13 @@ Siguiendo las buenas prácticas de control de versiones, **el código fuente de 
 Las carpetas de este repositorio están organizadas utilizando la siguiente nomenclatura exacta:
 `Año - Periodo - Nombre de la Materia`
 
-Actualmente curso el **sexto semestre** (periodo **2026 - 2**). El repositorio cuenta con la siguiente estructura de materias:
+Mi periodo más reciente es el **sexto semestre** (periodo **2026 - 2**), ya culminado. El repositorio cuenta con la siguiente estructura de materias:
 
 * 📁 `2026 - 1 - Análisis de Algoritmos`
 * 📁 `2026 - 1 - Lenguajes de Programación`
 * 📁 `2026 - 1 - Sistemas Distribuidos`
-* 📁 `2026 - 2 - Desarrollo de Aplicaciones Web` *(en curso)*
+* 📁 `2026 - 2 - Desarrollo de Aplicaciones Web`
+* 📁 `2026 - 2 - Procesamiento Masivo de Datos`
 
 Dentro de cada carpeta de materia encontrarás un archivo `README.md` que lista los proyectos desarrollados en esa asignatura, junto con los enlaces directos a sus repositorios oficiales.
 

@@ -29,3 +29,11 @@
   badge: "Trained"
   rgb: "255,153,0"
   text: "#ff9f0a"
+
+- name: "Cloud Web Application Builder"
+  issuer: "AWS Academy Graduate"
+  image: "assets/img/badges/aws-cloud-web-application-builder.png"
+  url: "https://www.credly.com/badges/6571474c-3dbe-491d-bb5a-63887416ec9a"
+  badge: "Trained"
+  rgb: "255,153,0"
+  text: "#ff9f0a"

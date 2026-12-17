@@ -32,10 +32,40 @@
       icon_color: "#ff375f"
       description: >-
         Sistema de Planificación Académica y Reservas de Espacios para la UEES.
-        Frontend desarrollado en Angular con Tailwind CSS; mi grupo trabajó
-        específicamente en la rama grupo-2-planificacion.
-      tags: [Angular, Tailwind CSS]
-      repo: "https://github.com/uees-ucom351-po2-2026/spare-frontend/tree/grupo-2-planificacion"
+        Frontend desarrollado en Angular con Tailwind CSS, conectado a las APIs de
+        los cinco grupos del curso; mi grupo desarrolló el módulo de Planificación
+        Académica.
+      tags: [Angular, TypeScript, Tailwind CSS]
+      repo: "https://github.com/uees-ucom351-po2-2026/spare-frontend"
+
+    - name: "SPARE — API de Planificación"
+      icon: servers
+      icon_color: "#E0234E"
+      description: >-
+        Microservicio del módulo de Planificación Académica de SPARE, construido en
+        NestJS con TypeORM. Mi frente fue la capa de API: controladores, DTO,
+        servicios y documentación Swagger. Se despliega con Docker sobre una base
+        PostgreSQL compartida entre los grupos.
+      tags: [NestJS, TypeScript, TypeORM, PostgreSQL, Docker, Swagger]
+      repo: "https://github.com/uees-ucom351-po2-2026/spare-api-planificacion"
+
+- id: datos
+  year: 2026
+  term: 2
+  name: "Procesamiento Masivo de Datos"
+  color: red
+  projects:
+    - name: "Alerta Temprana de Brotes"
+      icon: database
+      icon_color: "#E25A1C"
+      description: >-
+        Sistema que predice brotes de dengue y leptospirosis por provincia en Ecuador
+        con 2, 3 y 4 semanas de anticipación. Cruza los casos del MSP con lluvia,
+        clima, agua estancada y población en un pipeline con HDFS, Spark y Kafka,
+        entrena modelos con MLlib y muestra el riesgo en vivo en un dashboard con
+        mapa y ranking de provincias.
+      tags: [Python, Apache Spark, Kafka, HDFS, MLlib, FastAPI, React, Docker]
+      repo: "https://github.com/raulgaray26/alerta-temprana-brotes"
 
 - id: lenguajes
   year: 2026
